@@ -1,36 +1,39 @@
 :root {
   /* Core Night & Evergreen Palette */
-  --bg-midnight-deep: #040914;
-  --bg-midnight: #071224;
-  --bg-twilight-blue: #0b1c36;
-  --bg-evergreen-deep: #071915;
-  --bg-evergreen: #0d2821;
-  --bg-evergreen-soft: #13382d;
+  --bg-midnight-deep: #040913;
+  --bg-midnight: #060f1e;
+  --bg-twilight-blue: #0a182f;
+  --bg-evergreen-deep: #061612;
+  --bg-evergreen: #0c241d;
+  --bg-evergreen-soft: #123329;
 
-  /* Warm Golden & Festive Accents */
-  --gold-bright: #fff2c6;
-  --gold-primary: #f4cd72;
-  --gold-warm: #d9a441;
-  --gold-deep: #9c6f21;
-  --crimson-velvet: #8e1f2d;
-  --crimson-glow: #c43648;
+  /* Natural Snow & Muted Champagne Gold */
+  --snow-white: #f4f2ec;
+  --gold-bright: #f7e9c4;
+  --gold-primary: #e2be76;
+  --gold-warm: #c59b4d;
+  --gold-deep: #8f6b2c;
+  --crimson-velvet: #8a1d2b;
+  --crimson-glow: #b52d3e;
 
   /* Text Hierarchy */
-  --text-primary: #f8f5ec;
-  --text-secondary: rgba(244, 239, 226, 0.82);
-  --text-muted: rgba(226, 220, 206, 0.62);
+  --text-primary: #f4f2ec;
+  --text-secondary: rgba(240, 236, 226, 0.8);
+  --text-muted: rgba(218, 214, 204, 0.6);
 
-  /* Surfaces & Glows */
-  --glass-bg: rgba(8, 19, 32, 0.56);
-  --glass-border: rgba(244, 205, 114, 0.22);
-  --gold-glow: rgba(244, 205, 114, 0.35);
+  /* Surfaces & Borders */
+  --glass-bg: rgba(7, 16, 28, 0.68);
+  --glass-border: rgba(226, 190, 118, 0.22);
+  --hairline: rgba(226, 190, 118, 0.16);
 
   /* Typography */
   --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Motion */
+  /* Radii & Motion */
+  --radius-control: 6px;
+  --radius-panel: 12px;
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
 }

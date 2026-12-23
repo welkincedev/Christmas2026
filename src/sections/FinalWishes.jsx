@@ -64,7 +64,6 @@ export default function FinalWishes({ onBackToTop, onOpenCardStudio }) {
       aria-label="Final Christmas Wishes and Footer"
     >
       <StarrySky />
-      <div className="finale-glow" aria-hidden="true" />
 
       <div className="finale-inner">
         <div className={`finale-tree-wrap reveal ${isVisible ? 'is-visible' : ''}`}>
@@ -72,7 +71,7 @@ export default function FinalWishes({ onBackToTop, onOpenCardStudio }) {
         </div>
 
         <h2
-          className={`finale-heading gold-shimmer reveal reveal-delay-1 ${
+          className={`finale-heading reveal reveal-delay-1 ${
             isVisible ? 'is-visible' : ''
           }`}
         >
@@ -94,7 +93,7 @@ export default function FinalWishes({ onBackToTop, onOpenCardStudio }) {
         >
           <p className="finale-signature__preface">Warm wishes,</p>
           <p className="finale-signature__name">
-            <span className="gold-shimmer">Your Secret Santa</span>{' '}
+            <span className="finale-signature__accent">Your Secret Santa</span>{' '}
             <span className="finale-heart" aria-hidden="true">
               &#10084;&#65039;
             </span>
@@ -126,8 +125,7 @@ export default function FinalWishes({ onBackToTop, onOpenCardStudio }) {
             className="finale-card-btn"
             onClick={onOpenCardStudio}
           >
-            <span aria-hidden="true">&#10022;</span>
-            <span>Create Your Christmas Card</span>
+            Create Your Christmas Card
           </button>
 
           <button

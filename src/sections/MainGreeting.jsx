@@ -3,7 +3,7 @@ import { PineForestLayer } from '../components/SceneryLayers';
 import './MainGreeting.css';
 
 export default function MainGreeting() {
-  const [sectionRef, isVisible] = useInView({ threshold: 0.2 });
+  const [sectionRef, isVisible] = useInView({ threshold: 0.22 });
 
   return (
     <section
@@ -13,17 +13,9 @@ export default function MainGreeting() {
       data-parallax-section
       aria-label="Main Christmas Greeting"
     >
-      <div className="greeting-ambient-glow" aria-hidden="true" />
-
       <div className="greeting-inner">
-        <div className={`greeting-ornament reveal ${isVisible ? 'is-visible' : ''}`} aria-hidden="true">
-          <span className="greeting-ornament__line" />
-          <span className="greeting-ornament__star">&#10022;</span>
-          <span className="greeting-ornament__line" />
-        </div>
-
         <h2
-          className={`greeting-heading gold-shimmer reveal reveal-delay-1 ${
+          className={`greeting-heading gold-shimmer reveal ${
             isVisible ? 'is-visible' : ''
           }`}
         >
@@ -31,7 +23,7 @@ export default function MainGreeting() {
         </h2>
 
         <p
-          className={`greeting-message reveal reveal-delay-2 ${
+          className={`greeting-message reveal reveal-delay-1 ${
             isVisible ? 'is-visible' : ''
           }`}
         >

@@ -1,4 +1,3 @@
-import { useInView } from '../utils/parallax';
 import { StarrySky } from '../components/SceneryLayers';
 import './SantaFlight.css';
 
@@ -155,12 +154,9 @@ function Reindeer({ x, y, scale = 1, opacity = 1, delay = '0s', isLeader = false
 }
 
 export default function SantaFlight() {
-  const [sectionRef, isVisible] = useInView({ threshold: 0.14 });
-
   return (
     <section
       id="santa-flight"
-      ref={sectionRef}
       className="santa-section"
       data-parallax-section
       aria-label="Santa Claus and Flying Reindeer"
@@ -173,23 +169,12 @@ export default function SantaFlight() {
         <div className="santa-sky-moon__disc" />
       </div>
 
-      {/* Narrative Caption */}
+      {/* Narrative Caption — Right-aligned counterpoint to the moon & sleigh */}
       <div className="santa-header">
-        <p className={`santa-eyebrow reveal ${isVisible ? 'is-visible' : ''}`}>
-          Across the Midnight Sky
-        </p>
-        <h2
-          className={`santa-title gold-shimmer reveal reveal-delay-1 ${
-            isVisible ? 'is-visible' : ''
-          }`}
-        >
+        <h2 className="santa-title">
           Wishes Carried on Golden Sleigh Bells
         </h2>
-        <p
-          className={`santa-subtitle reveal reveal-delay-2 ${
-            isVisible ? 'is-visible' : ''
-          }`}
-        >
+        <p className="santa-subtitle">
           High above the sleeping evergreen valleys, magic drifts on the winter wind.
         </p>
       </div>

@@ -55,7 +55,6 @@ export default function CardStudio({ onBackToExperience }) {
     typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const previewCanvasRef = useRef(null);
 
-  // Re-render live canvas preview whenever card settings or fonts load
   useEffect(() => {
     let active = true;
     const draw = () => {
@@ -80,7 +79,6 @@ export default function CardStudio({ onBackToExperience }) {
 
   const handleTemplateSelect = (tpl) => {
     setStatusMessage('');
-    // Preserve custom recipient, senderName, and message when switching templates
     setCard((prev) => ({
       ...prev,
       templateId: tpl.id,
@@ -205,7 +203,7 @@ export default function CardStudio({ onBackToExperience }) {
           onClick={onBackToExperience}
         >
           <span aria-hidden="true">&larr;</span>
-          <span>Back to Experience</span>
+          <span>Back</span>
         </button>
 
         <div className="studio-title-group">
@@ -214,9 +212,9 @@ export default function CardStudio({ onBackToExperience }) {
             className="studio-eyebrow-btn"
             onClick={onBackToExperience}
           >
-            Christmas Card Studio
+            Magical Christmas 2026
           </button>
-          <h1 className="studio-title gold-shimmer">Create Your Christmas Card</h1>
+          <h1 className="studio-title">Create Your Christmas Card</h1>
         </div>
 
         <button
@@ -227,17 +225,64 @@ export default function CardStudio({ onBackToExperience }) {
             setStatusMessage('Reset to default card.');
           }}
         >
-          Reset Default
+          Reset
         </button>
       </header>
 
-      <div className="studio-grid">
+      <div className="studio-layout">
+        {/* Format Selector */}
+        <div className="studio-area-format control-group">
+          <span className="control-label">Card Format</span>
+          <div className="format-pills">
+            {Object.values(CARD_FORMATS).map((fmt) => (
+              <button
+                key={fmt.id}
+                type="button"
+                className={`format-pill ${
+                  card.formatId === fmt.id ? 'is-active' : ''
+                }`}
+                onClick={() => updateField('formatId', fmt.id)}
+                aria-pressed={card.formatId === fmt.id}
+              >
+                <span className="format-pill__name">{fmt.label}</span>
+                <span className="format-pill__dims">{fmt.dimensions}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 10 Templates — Horizontal swipe rail on mobile, clean grid on desktop */}
+        <div className="studio-area-templates control-group">
+          <span className="control-label">
+            Christmas Template ({CARD_TEMPLATES.length} Designs)
+          </span>
+          <div className="template-grid" role="group" aria-label="Christmas card templates">
+            {CARD_TEMPLATES.map((tpl) => (
+              <button
+                key={tpl.id}
+                type="button"
+                className={`template-card ${
+                  card.templateId === tpl.id ? 'is-active' : ''
+                }`}
+                onClick={() => handleTemplateSelect(tpl)}
+                aria-pressed={card.templateId === tpl.id}
+              >
+                <TemplateThumbnail template={tpl} />
+                <span className="template-card__text">
+                  <span className="template-card__name">{tpl.name}</span>
+                  <span className="template-card__desc">{tpl.description}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Live Card Preview */}
-        <div className="studio-preview-col">
+        <div className="studio-area-preview">
           <div className="studio-preview-meta">
             <span>Live Preview</span>
             <span>
-              {activeFormat.label} &middot; {activeFormat.dimensions}
+              {activeFormat.label} ({activeFormat.dimensions})
             </span>
           </div>
 
@@ -250,128 +295,10 @@ export default function CardStudio({ onBackToExperience }) {
               aria-label="Live preview of your customized Christmas greeting card"
             />
           </div>
-
-          {/* Export & Share Bar */}
-          <div className="studio-export-bar">
-            <button
-              type="button"
-              className="studio-primary-btn"
-              onClick={handleDownloadPng}
-              disabled={isExporting}
-            >
-              {isExporting ? 'Rendering PNG...' : 'Download PNG'}
-            </button>
-
-            {canNativeShare && (
-              <button
-                type="button"
-                className="studio-secondary-btn"
-                onClick={handleNativeShare}
-                disabled={isExporting}
-              >
-                Share Image
-              </button>
-            )}
-
-            <button
-              type="button"
-              className="studio-secondary-btn"
-              onClick={handleWhatsAppShare}
-            >
-              WhatsApp
-            </button>
-          </div>
-
-          {statusMessage && (
-            <p className="studio-status" role="status">
-              {statusMessage}
-            </p>
-          )}
-
-          <p className="studio-share-note">
-            For Instagram or apps without direct browser image support, tap{' '}
-            <strong>Download PNG</strong> and upload the saved image.
-          </p>
         </div>
 
-        {/* Customization Controls */}
-        <div className="studio-controls-col">
-          {/* Format Selection */}
-          <div className="control-group">
-            <span className="control-label">Card Format</span>
-            <div className="format-pills">
-              {Object.values(CARD_FORMATS).map((fmt) => (
-                <button
-                  key={fmt.id}
-                  type="button"
-                  className={`format-pill ${
-                    card.formatId === fmt.id ? 'is-active' : ''
-                  }`}
-                  onClick={() => updateField('formatId', fmt.id)}
-                  aria-pressed={card.formatId === fmt.id}
-                >
-                  <span className="format-pill__name">{fmt.label}</span>
-                  <span className="format-pill__dims">{fmt.dimensions}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 10 Distinct Christmas Templates with Live Thumbnail Previews */}
-          <div className="control-group">
-            <span className="control-label">
-              Christmas Template ({CARD_TEMPLATES.length} Designs)
-            </span>
-            <div className="template-grid">
-              {CARD_TEMPLATES.map((tpl) => (
-                <button
-                  key={tpl.id}
-                  type="button"
-                  className={`template-card ${
-                    card.templateId === tpl.id ? 'is-active' : ''
-                  }`}
-                  onClick={() => handleTemplateSelect(tpl)}
-                  aria-pressed={card.templateId === tpl.id}
-                >
-                  <TemplateThumbnail template={tpl} />
-                  <span className="template-card__text">
-                    <span className="template-card__name">{tpl.name}</span>
-                    <span className="template-card__desc">{tpl.description}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Background Selection */}
-          <div className="control-group">
-            <span className="control-label">Background</span>
-            <div className="bg-swatches">
-              {CARD_BACKGROUNDS.map((bg) => (
-                <button
-                  key={bg.id}
-                  type="button"
-                  className={`bg-swatch ${
-                    card.backgroundId === bg.id ? 'is-active' : ''
-                  }`}
-                  onClick={() => updateField('backgroundId', bg.id)}
-                  aria-pressed={card.backgroundId === bg.id}
-                  title={bg.name}
-                >
-                  <span
-                    className="bg-swatch__dot"
-                    style={{
-                      background: `linear-gradient(135deg, ${bg.top}, ${bg.bottom})`,
-                    }}
-                    aria-hidden="true"
-                  />
-                  <span>{bg.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Recipient & Sender Name */}
+        {/* Text & Style Customization Inputs */}
+        <div className="studio-area-fields">
           <div className="control-row">
             <label className="control-group">
               <span className="control-label">Recipient Name</span>
@@ -401,7 +328,6 @@ export default function CardStudio({ onBackToExperience }) {
             </label>
           </div>
 
-          {/* Custom Greeting Message */}
           <label className="control-group">
             <span className="control-label">Greeting Message</span>
             <textarea
@@ -414,7 +340,33 @@ export default function CardStudio({ onBackToExperience }) {
             />
           </label>
 
-          {/* Font & Text Color */}
+          <div className="control-group">
+            <span className="control-label">Background</span>
+            <div className="bg-swatches">
+              {CARD_BACKGROUNDS.map((bg) => (
+                <button
+                  key={bg.id}
+                  type="button"
+                  className={`bg-swatch ${
+                    card.backgroundId === bg.id ? 'is-active' : ''
+                  }`}
+                  onClick={() => updateField('backgroundId', bg.id)}
+                  aria-pressed={card.backgroundId === bg.id}
+                  title={bg.name}
+                >
+                  <span
+                    className="bg-swatch__dot"
+                    style={{
+                      background: `linear-gradient(135deg, ${bg.top}, ${bg.bottom})`,
+                    }}
+                    aria-hidden="true"
+                  />
+                  <span>{bg.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="control-row">
             <label className="control-group">
               <span className="control-label">Font Style</span>
@@ -461,6 +413,50 @@ export default function CardStudio({ onBackToExperience }) {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Download & Share Actions */}
+        <div className="studio-area-actions">
+          <div className="studio-export-bar">
+            <button
+              type="button"
+              className="studio-primary-btn"
+              onClick={handleDownloadPng}
+              disabled={isExporting}
+            >
+              {isExporting ? 'Rendering PNG...' : 'Download PNG'}
+            </button>
+
+            {canNativeShare && (
+              <button
+                type="button"
+                className="studio-secondary-btn"
+                onClick={handleNativeShare}
+                disabled={isExporting}
+              >
+                Share Image
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="studio-secondary-btn"
+              onClick={handleWhatsAppShare}
+            >
+              WhatsApp
+            </button>
+          </div>
+
+          {statusMessage && (
+            <p className="studio-status" role="status">
+              {statusMessage}
+            </p>
+          )}
+
+          <p className="studio-share-note">
+            For Instagram or apps without direct browser image support, tap{' '}
+            <strong>Download PNG</strong> and upload the saved image.
+          </p>
         </div>
       </div>
     </section>

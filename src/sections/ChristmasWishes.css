@@ -68,36 +68,39 @@
 
 .wishes-heading {
   font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
-  font-weight: 600;
-  line-height: 1.18;
-  margin-bottom: 2.25rem;
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--snow-white);
+  margin-bottom: 2.2rem;
 }
 
 .wishes-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  gap: 1.3rem;
 }
 
 .wishes-item {
   display: flex;
-  align-items: baseline;
-  gap: 1rem;
+  align-items: center;
+  gap: 1.15rem;
   padding-bottom: 1.1rem;
-  border-bottom: 1px solid rgba(244, 205, 114, 0.12);
+  border-bottom: 1px solid rgba(226, 190, 118, 0.14);
 }
 
 .wishes-item:last-child {
   border-bottom: none;
 }
 
-.wishes-item__star {
-  color: var(--gold-primary);
-  font-size: 0.92rem;
+.wishes-item__rule {
+  width: 18px;
+  height: 1px;
+  background: var(--gold-primary);
+  opacity: 0.72;
   flex-shrink: 0;
-  text-shadow: 0 0 10px rgba(244, 205, 114, 0.65);
 }
 
 .wishes-item__text {
@@ -109,17 +112,33 @@
 }
 
 @media (max-width: 860px) {
+  .wishes-section {
+    min-height: 78svh;
+    padding: 4rem 1.25rem;
+  }
+
   .wishes-layout {
     grid-template-columns: 1fr;
-    text-align: center;
+    gap: 2rem;
+    text-align: left;
   }
 
   .wishes-content-col {
+    text-align: left;
+  }
+
+  .wishes-heading {
     text-align: center;
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+    margin-bottom: 1.65rem;
   }
 
   .wishes-item {
-    justify-content: center;
+    justify-content: flex-start;
     text-align: left;
+  }
+
+  .wishes-item__text {
+    font-size: 1.16rem;
   }
 }

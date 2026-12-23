@@ -1,14 +1,10 @@
-import { useInView } from '../utils/parallax';
 import { StarrySky } from '../components/SceneryLayers';
 import './NativityScene.css';
 
 export default function NativityScene() {
-  const [sectionRef, isVisible] = useInView({ threshold: 0.14 });
-
   return (
     <section
       id="nativity"
-      ref={sectionRef}
       className="nativity-section"
       data-parallax-section
       aria-label="Traditional Christmas Nativity Scene"
@@ -17,29 +13,15 @@ export default function NativityScene() {
 
       {/* Narrative Header */}
       <div className="nativity-header">
-        <p className={`nativity-eyebrow reveal ${isVisible ? 'is-visible' : ''}`}>
-          The True Heart of Christmas
-        </p>
-        <h2
-          className={`nativity-title gold-shimmer reveal reveal-delay-1 ${
-            isVisible ? 'is-visible' : ''
-          }`}
-        >
-          Silent Night in Bethlehem
-        </h2>
-        <p
-          className={`nativity-subtitle reveal reveal-delay-2 ${
-            isVisible ? 'is-visible' : ''
-          }`}
-        >
-          Beneath the quiet glow of the guiding star, hope, peace, and love were born
+        <h2 className="nativity-title">Silent Night in Bethlehem</h2>
+        <p className="nativity-subtitle">
+          Beneath the warm glow of the guiding star, hope, peace, and love were born
           in a humble stable.
         </p>
       </div>
 
       {/* Peaceful Nativity Crib Illustration */}
-      <div className={`nativity-stage reveal reveal-delay-2 ${isVisible ? 'is-visible' : ''}`}>
-        <div className="nativity-ambient-halo" aria-hidden="true" />
+      <div className="nativity-stage">
 
         <svg
           viewBox="0 0 920 500"
@@ -293,7 +275,7 @@ export default function NativityScene() {
       </div>
 
       {/* Subtle Poetic Line */}
-      <p className={`nativity-verse reveal reveal-delay-3 ${isVisible ? 'is-visible' : ''}`}>
+      <p className="nativity-verse">
         &ldquo;For unto us a light has shone in the stillness of the night.&rdquo;
       </p>
     </section>

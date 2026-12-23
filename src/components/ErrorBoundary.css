@@ -28,7 +28,8 @@
 .error-boundary__title {
   font-family: var(--font-serif);
   font-size: clamp(1.85rem, 4vw, 2.4rem);
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--snow-white);
   margin-bottom: 1rem;
 }
 
@@ -42,9 +43,9 @@
 .error-boundary__btn {
   min-height: 46px;
   padding: 0.85rem 2rem;
-  border-radius: 999px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: #161005;
-  background: linear-gradient(135deg, #fff1c4 0%, #f4cd72 55%, #d8a23e 100%);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #140f06;
+  background: var(--gold-primary);
 }

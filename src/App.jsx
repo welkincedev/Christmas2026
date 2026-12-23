@@ -53,9 +53,6 @@ const ROUTE_META = {
 function PageLoader() {
   return (
     <div className="route-loader" role="status" aria-live="polite">
-      <span className="route-loader__star" aria-hidden="true">
-        &#10022;
-      </span>
       <span className="route-loader__text">Preparing the magic...</span>
     </div>
   );

@@ -1,43 +1,38 @@
 .music-dock {
   position: fixed;
-  right: clamp(1rem, 3vw, 2rem);
-  bottom: clamp(1rem, 3vw, 2rem);
+  right: max(0.85rem, env(safe-area-inset-right));
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
   z-index: 40;
 }
 
 .music-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 1.05rem 0.6rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(7, 17, 30, 0.74);
-  border: 1px solid rgba(244, 205, 114, 0.28);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  gap: 0.7rem;
+  padding: 0.5rem 0.95rem 0.5rem 0.55rem;
+  border-radius: var(--radius-control);
+  background: rgba(6, 15, 28, 0.8);
+  border: 1px solid rgba(226, 190, 118, 0.24);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
   color: var(--text-primary);
-  transition:
-    transform 0.3s var(--ease-cinematic),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .music-pill:hover {
-  transform: translateY(-2px);
-  border-color: rgba(244, 205, 114, 0.56);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+  border-color: rgba(226, 190, 118, 0.52);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
 }
 
 .music-pill__icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #161005;
-  background: linear-gradient(135deg, #fff1c4, #f4cd72);
-  box-shadow: 0 0 16px rgba(244, 205, 114, 0.35);
+  color: #140f06;
+  background: var(--gold-primary);
   flex-shrink: 0;
 }
 
@@ -46,15 +41,14 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .music-pill__title {
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--snow-white);
 }
 
 .music-pill__track {

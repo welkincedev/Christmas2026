@@ -28,10 +28,7 @@ export default class ErrorBoundary extends Component {
       return (
         <main className="error-boundary" role="alert">
           <div className="error-boundary__card">
-            <span className="error-boundary__star" aria-hidden="true">
-              &#10022;
-            </span>
-            <h1 className="error-boundary__title gold-shimmer">
+            <h1 className="error-boundary__title">
               Something Interrupted the Magic
             </h1>
             <p className="error-boundary__text">

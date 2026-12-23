@@ -74,48 +74,33 @@ a:focus-visible {
   transition-delay: 0.8s;
 }
 
-/* Shared golden text treatment */
+/* Reserved accent typography for centerpiece greeting only */
 .gold-shimmer {
   background: linear-gradient(
-    135deg,
+    180deg,
     var(--gold-bright) 0%,
-    var(--gold-primary) 42%,
-    #fce4a6 62%,
+    var(--gold-primary) 58%,
     var(--gold-warm) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-shadow: 0 0 36px rgba(244, 205, 114, 0.22);
 }
 
 /* Route lazy-loading placeholder */
 .route-loader {
   min-height: 100svh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.9rem;
-  color: var(--gold-bright);
+  color: var(--text-secondary);
   background: var(--bg-midnight-deep);
-}
-
-.route-loader__star {
-  font-size: 1.8rem;
-  animation: routeStarPulse 1.8s ease-in-out infinite;
 }
 
 .route-loader__text {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.15rem;
-  color: var(--text-secondary);
-}
-
-@keyframes routeStarPulse {
-  0%, 100% { opacity: 0.45; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.15); }
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
 }
 
 /* User-togglable calm visual effects mode */

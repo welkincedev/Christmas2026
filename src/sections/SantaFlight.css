@@ -55,38 +55,48 @@
   box-shadow: 0 0 36px rgba(255, 240, 194, 0.42);
 }
 
-/* Copy */
+/* Copy — right-aligned counterpoint on desktop */
 .santa-header {
   position: relative;
   z-index: 10;
-  max-width: 740px;
-  margin-top: 1rem;
-  transform: translate3d(0, calc(var(--sec-offset, 0) * -18px), 0);
-}
-
-.santa-eyebrow {
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--gold-primary);
-  opacity: 0.88;
-  margin-bottom: 1rem;
+  width: 100%;
+  max-width: 1180px;
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
+  margin: 0.75rem auto 0;
+  text-align: right;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * -16px), 0);
 }
 
 .santa-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.15rem, 4.8vw, 3.65rem);
-  font-weight: 600;
-  line-height: 1.16;
-  margin-bottom: 1rem;
+  font-size: clamp(2.15rem, 4.6vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: var(--snow-white);
+  margin: 0 0 0.9rem auto;
+  max-width: 600px;
 }
 
 .santa-subtitle {
   font-family: var(--font-sans);
-  font-size: clamp(0.98rem, 1.8vw, 1.15rem);
+  font-size: clamp(0.96rem, 1.65vw, 1.1rem);
   font-weight: 300;
   color: var(--text-secondary);
+  margin: 0 0 0 auto;
+  max-width: 460px;
+}
+
+@media (max-width: 720px) {
+  .santa-header {
+    text-align: left;
+  }
+
+  .santa-title,
+  .santa-subtitle {
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 
 /* Flight Track: moves right → left smoothly with scroll progress */
@@ -270,12 +280,49 @@
 }
 
 @media (max-width: 640px) {
+  .santa-section {
+    min-height: 78svh;
+    padding: 3.75rem 1rem 0;
+  }
+
+  .santa-sky-moon {
+    top: 6%;
+    left: auto;
+    right: 7%;
+    width: 52px;
+    height: 52px;
+  }
+
+  .santa-header {
+    padding: 0 0.25rem;
+    max-width: 82%;
+    margin-left: 0;
+  }
+
+  .santa-title {
+    font-size: clamp(1.75rem, 7vw, 2.35rem);
+  }
+
+  .santa-flight-stage {
+    height: 170px;
+    margin: 1.5rem 0 2rem;
+  }
+
   .santa-flight-carrier {
-    width: 320px;
+    width: min(88vw, 340px);
     transform: translate3d(
-      calc((0.5 - var(--sec-progress, 0.5)) * 54vw),
-      calc(var(--sec-offset, 0) * 16px),
+      calc((0.5 - var(--sec-progress, 0.5)) * 22vw),
+      calc(var(--sec-offset, 0) * 14px),
       0
     );
+  }
+
+  .sleigh-trail {
+    width: 84px;
+    height: 56px;
+  }
+
+  .santa-horizon {
+    height: 120px;
   }
 }

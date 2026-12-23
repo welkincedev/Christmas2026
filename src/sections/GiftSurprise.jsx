@@ -165,7 +165,6 @@ export default function GiftSurprise({ effectsEnabled = true }) {
       data-parallax-section
       aria-label="Interactive Christmas Surprise"
     >
-      <div className="surprise-backdrop-glow" aria-hidden="true" />
       <canvas ref={burstCanvasRef} className="surprise-burst-canvas" aria-hidden="true" />
 
       <div className="surprise-container">
@@ -241,15 +240,13 @@ export default function GiftSurprise({ effectsEnabled = true }) {
           </div>
         )}
 
-        {/* Revealed Heartfelt Message */}
+        {/* Revealed Heartfelt Message — unsealed letter rising from the gift */}
         <div
           className={`surprise-letter ${isOpen ? 'surprise-letter--visible' : ''}`}
           aria-hidden={!isOpen}
         >
           <div className="surprise-letter__inner">
-            <span className="surprise-letter__sparkle" aria-hidden="true">
-              &#10022;
-            </span>
+            <span className="surprise-letter__rule" aria-hidden="true" />
             {SURPRISE_PARAGRAPHS.map((text, idx) => (
               <p
                 key={idx}
@@ -259,6 +256,7 @@ export default function GiftSurprise({ effectsEnabled = true }) {
                 {text}
               </p>
             ))}
+            <span className="surprise-letter__rule" aria-hidden="true" />
             <button
               type="button"
               className="surprise-close-btn"

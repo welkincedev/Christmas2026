@@ -160,6 +160,22 @@
   transform-origin: 150px 36px;
 }
 
+@media (max-width: 640px) {
+  .forest-layers {
+    height: 30svh;
+    min-height: 150px;
+    max-height: 230px;
+  }
+
+  .xmas-tree--large {
+    width: clamp(190px, 54vw, 280px);
+  }
+
+  .xmas-tree--medium {
+    width: clamp(150px, 44vw, 220px);
+  }
+}
+
 @keyframes ornamentTwinkle {
   0%, 100% {
     opacity: 0.72;

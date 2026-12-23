@@ -1,4 +1,3 @@
-import { useInView } from '../utils/parallax';
 import { StarrySky } from '../components/SceneryLayers';
 import './StarAndWiseMen.css';
 
@@ -244,12 +243,9 @@ function WiseManOnCamel({
  * Bethlehem hills, and the Three Wise Men traveling on camels in one cohesive frame.
  */
 export default function StarAndWiseMen() {
-  const [sectionRef, isVisible] = useInView({ threshold: 0.12 });
-
   return (
     <section
       id="star-journey"
-      ref={sectionRef}
       className="journey-section"
       data-parallax-section
       aria-label="The Star of Bethlehem and the Three Wise Men"
@@ -318,22 +314,11 @@ export default function StarAndWiseMen() {
         </div>
 
         <div className="journey-copy">
-          <p className={`journey-eyebrow reveal ${isVisible ? 'is-visible' : ''}`}>
-            Following the Guiding Light
-          </p>
-          <h2
-            className={`journey-title gold-shimmer reveal reveal-delay-1 ${
-              isVisible ? 'is-visible' : ''
-            }`}
-          >
+          <h2 className="journey-title">
             The Star of Bethlehem &amp; the Three Wise Men
           </h2>
-          <p
-            className={`journey-subtitle reveal reveal-delay-2 ${
-              isVisible ? 'is-visible' : ''
-            }`}
-          >
-            Illuminating the quiet desert night, a radiant star leads three kings across
+          <p className="journey-subtitle">
+            Illuminating the deep desert night, a radiant star leads three kings across
             golden dunes toward Bethlehem with gifts of gold, frankincense, and myrrh.
           </p>
         </div>
@@ -477,13 +462,9 @@ export default function StarAndWiseMen() {
         </div>
 
         {/* Gift Legend resting cleanly over foreground desert */}
-        <div className={`journey-gifts-legend reveal reveal-delay-3 ${isVisible ? 'is-visible' : ''}`}>
-          <span>Gold</span>
-          <span className="journey-gifts-legend__dot" aria-hidden="true">&#10022;</span>
-          <span>Frankincense</span>
-          <span className="journey-gifts-legend__dot" aria-hidden="true">&#10022;</span>
-          <span>Myrrh</span>
-        </div>
+        <p className="journey-gifts-legend">
+          Gold, Frankincense &amp; Myrrh
+        </p>
 
         {/* Layer 4: Foreground Dark Desert Dune Ridge with Subtle Palms */}
         <svg

@@ -39,7 +39,8 @@
 .not-found__title {
   font-family: var(--font-serif);
   font-size: clamp(2.2rem, 5vw, 3.6rem);
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--snow-white);
   line-height: 1.15;
   margin-bottom: 1.15rem;
 }
@@ -61,19 +62,19 @@
 .not-found__primary {
   min-height: 46px;
   padding: 0.82rem 1.85rem;
-  border-radius: 999px;
-  font-weight: 600;
+  border-radius: var(--radius-control);
+  font-weight: 500;
   font-size: 0.9rem;
-  color: #161005;
-  background: linear-gradient(135deg, #fff1c4 0%, #f4cd72 55%, #d8a23e 100%);
+  color: #140f06;
+  background: var(--gold-primary);
 }
 
 .not-found__secondary {
   min-height: 46px;
   padding: 0.82rem 1.65rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-size: 0.88rem;
-  color: var(--gold-bright);
-  border: 1px solid rgba(244, 205, 114, 0.36);
+  color: var(--snow-white);
+  border: 1px solid rgba(226, 190, 118, 0.34);
   background: rgba(8, 19, 32, 0.56);
 }

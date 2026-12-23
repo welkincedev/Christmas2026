@@ -54,19 +54,20 @@
 .finale-heading {
   font-family: var(--font-serif);
   font-size: clamp(2.5rem, 5.6vw, 4.1rem);
-  font-weight: 600;
-  line-height: 1.14;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--snow-white);
   margin-bottom: 1.1rem;
 }
 
 .finale-message {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.22rem, 2.3vw, 1.56rem);
+  font-size: clamp(1.22rem, 2.2vw, 1.52rem);
   font-weight: 400;
-  line-height: 1.65;
-  color: var(--text-primary);
-  max-width: 560px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 540px;
   margin-bottom: 2.25rem;
 }
 
@@ -77,27 +78,28 @@
 
 .finale-signature__preface {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+  font-size: clamp(1.1rem, 1.85vw, 1.32rem);
   color: var(--text-secondary);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
 .finale-signature__name {
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+  font-size: clamp(1.65rem, 3.4vw, 2.4rem);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  filter: drop-shadow(0 0 22px rgba(244, 205, 114, 0.3));
+}
+
+.finale-signature__accent {
+  color: var(--gold-primary);
 }
 
 .finale-heart {
   font-size: 0.85em;
-  filter: drop-shadow(0 0 12px rgba(220, 68, 86, 0.45));
 }
 
 /* Finale Actions */
@@ -113,46 +115,41 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.74rem 1.45rem;
-  border-radius: 999px;
-  font-size: 0.84rem;
+  min-height: 46px;
+  padding: 0.72rem 1.45rem;
+  border-radius: var(--radius-control);
+  font-size: 0.88rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-  background: rgba(244, 205, 114, 0.1);
-  border: 1px solid rgba(244, 205, 114, 0.42);
-  backdrop-filter: blur(10px);
-  transition:
-    transform 0.3s var(--ease-cinematic),
-    background-color 0.3s ease,
-    border-color 0.3s ease;
+  letter-spacing: 0.02em;
+  color: var(--snow-white);
+  background: rgba(8, 20, 32, 0.62);
+  border: 1px solid rgba(226, 190, 118, 0.36);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .finale-share-btn:hover {
-  transform: translateY(-2px);
-  background: rgba(244, 205, 114, 0.2);
-  border-color: rgba(244, 205, 114, 0.72);
+  background: rgba(226, 190, 118, 0.14);
+  border-color: var(--gold-primary);
 }
 
 .finale-card-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.78rem 1.6rem;
-  border-radius: 999px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: #161005;
-  background: linear-gradient(135deg, #fff1c4 0%, #f4cd72 52%, #d8a23e 100%);
-  box-shadow: 0 10px 28px rgba(244, 205, 114, 0.24);
-  transition: transform 0.3s var(--ease-cinematic), box-shadow 0.3s ease;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.76rem 1.65rem;
+  border-radius: var(--radius-control);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #140f06;
+  background: var(--gold-primary);
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
 .finale-card-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 34px rgba(244, 205, 114, 0.38);
+  background: var(--gold-bright);
+  transform: translateY(-1px);
 }
 
 /* Subtle Back to the Beginning button */
@@ -160,25 +157,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.74rem 1.4rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  min-height: 46px;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-control);
+  font-size: 0.86rem;
   color: var(--text-secondary);
-  background: rgba(8, 19, 32, 0.48);
-  border: 1px solid rgba(244, 205, 114, 0.24);
-  backdrop-filter: blur(10px);
-  transition:
-    transform 0.3s var(--ease-cinematic),
-    color 0.3s ease,
-    border-color 0.3s ease;
+  border: 1px solid rgba(226, 190, 118, 0.2);
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .back-to-top-btn:hover {
-  transform: translateY(-2px);
-  color: var(--gold-bright);
-  border-color: rgba(244, 205, 114, 0.55);
+  color: var(--snow-white);
+  border-color: rgba(226, 190, 118, 0.48);
 }
 
 .finale-share-feedback {
@@ -213,4 +203,28 @@
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   color: rgba(244, 239, 226, 0.4);
+}
+
+@media (max-width: 640px) {
+  .finale-section {
+    min-height: 82svh;
+    padding: 3.75rem 1.25rem calc(10.5rem + env(safe-area-inset-bottom));
+  }
+
+  .finale-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .finale-share-btn,
+  .finale-card-btn,
+  .back-to-top-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .finale-credit-bar {
+    margin-top: 2.6rem;
+  }
 }

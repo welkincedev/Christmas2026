@@ -1,0 +1,214 @@
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.5rem 10rem;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 120% 80% at 50% 15%,
+    #0f2447 0%,
+    #081428 45%,
+    #050c17 85%,
+    #061412 100%
+  );
+  text-align: center;
+}
+
+.hero-sky-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 74% 22%, rgba(255, 240, 190, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 26% 36%, rgba(30, 92, 82, 0.18) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Moon */
+.hero-moon-wrap {
+  position: absolute;
+  top: clamp(10%, 14vh, 18%);
+  right: clamp(8%, 14vw, 20%);
+  width: clamp(84px, 11vw, 136px);
+  height: clamp(84px, 11vw, 136px);
+  pointer-events: none;
+  z-index: 2;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * 56px), 0);
+  will-change: transform;
+}
+
+.hero-moon-halo {
+  position: absolute;
+  inset: -65%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 243, 204, 0.28) 0%,
+    rgba(244, 205, 114, 0.08) 45%,
+    transparent 72%
+  );
+  filter: blur(8px);
+}
+
+.hero-moon {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fffdf4 0%,
+    #fae9be 58%,
+    #dfc281 100%
+  );
+  box-shadow:
+    0 0 42px rgba(255, 240, 194, 0.52),
+    inset -10px -10px 24px rgba(176, 139, 71, 0.28);
+}
+
+/* Hero Copy */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 780px;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * -28px), 0);
+  will-change: transform;
+  animation: heroEnter 1.4s var(--ease-cinematic) both;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  opacity: 0.85;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 6.5vw, 5.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  margin-bottom: 1.35rem;
+}
+
+.hero-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(1.02rem, 2vw, 1.28rem);
+  font-weight: 300;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.hero-cta-row {
+  margin-top: 2.1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.92rem 2rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #161005;
+  background: linear-gradient(135deg, #fff1c4 0%, #f4cd72 52%, #d8a23e 100%);
+  box-shadow:
+    0 12px 34px rgba(244, 205, 114, 0.28),
+    0 0 0 1px rgba(255, 241, 196, 0.45);
+  transition:
+    transform 0.35s var(--ease-cinematic),
+    box-shadow 0.35s ease;
+}
+
+.hero-card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 40px rgba(244, 205, 114, 0.44),
+    0 0 0 1px rgba(255, 241, 196, 0.72);
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Scroll-down Indicator */
+.scroll-indicator {
+  position: relative;
+  z-index: 10;
+  margin-top: 3.4rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--gold-primary);
+  opacity: 0.85;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+  transform: translateY(2px);
+}
+
+.scroll-indicator__label {
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.scroll-indicator__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 205, 114, 0.32);
+  background: rgba(8, 19, 32, 0.4);
+  animation: gentleFloat 2.6s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding-top: 4rem;
+    padding-bottom: 9rem;
+  }
+
+  .hero-moon-wrap {
+    top: 9%;
+    right: 7%;
+    width: 72px;
+    height: 72px;
+  }
+}

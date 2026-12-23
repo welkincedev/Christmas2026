@@ -1,0 +1,170 @@
+/* Twinkling Starfield */
+.scenery-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scenery-star {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8dc 0%, rgba(244, 205, 114, 0.65) 60%, transparent 100%);
+  box-shadow: 0 0 8px rgba(255, 240, 190, 0.7);
+  animation: starTwinkle 4.2s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+/* Warm Christmas Fairy Lights */
+.lights-strand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.lights-wire {
+  width: 100%;
+  height: 70px;
+  display: block;
+}
+
+.light-bulb {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, 0);
+  animation: bulbGlow 3.2s ease-in-out infinite;
+}
+
+.light-bulb--gold {
+  background: #ffe89e;
+  box-shadow: 0 0 12px 4px rgba(244, 205, 114, 0.65);
+}
+
+.light-bulb--amber {
+  background: #ffbe6b;
+  box-shadow: 0 0 12px 4px rgba(255, 175, 85, 0.6);
+}
+
+.light-bulb--cream {
+  background: #fff6dc;
+  box-shadow: 0 0 10px 3px rgba(255, 246, 220, 0.6);
+}
+
+@keyframes bulbGlow {
+  0%, 100% {
+    opacity: 0.55;
+    filter: brightness(0.85);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+}
+
+/* Parallax Pine Forest Layers */
+.forest-layers {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46vh;
+  min-height: 260px;
+  max-height: 480px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.forest-layer {
+  position: absolute;
+  bottom: -4px;
+  left: -3%;
+  width: 106%;
+  height: 100%;
+  will-change: transform;
+}
+
+.forest-layer--far {
+  transform: translate3d(0, calc(var(--sec-offset, 0) * 32px), 0);
+}
+
+.forest-layer--mid {
+  transform: translate3d(0, calc(var(--sec-offset, 0) * 18px), 0);
+}
+
+.forest-layer--front {
+  height: 82%;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * -14px), 0);
+}
+
+/* Illuminated Christmas Tree */
+.xmas-tree {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.xmas-tree--large {
+  width: clamp(240px, 34vw, 390px);
+}
+
+.xmas-tree--medium {
+  width: clamp(190px, 26vw, 300px);
+}
+
+.xmas-tree__aura {
+  position: absolute;
+  width: 92%;
+  height: 85%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 205, 114, 0.22) 0%,
+    rgba(20, 88, 68, 0.18) 48%,
+    transparent 74%
+  );
+  filter: blur(26px);
+}
+
+.xmas-tree__svg {
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+}
+
+.tree-ornament,
+.tree-ornament-glow {
+  animation: ornamentTwinkle 3.4s ease-in-out infinite;
+}
+
+.tree-star-halo {
+  animation: starTwinkle 3s ease-in-out infinite;
+  transform-origin: 150px 36px;
+}
+
+@keyframes ornamentTwinkle {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}

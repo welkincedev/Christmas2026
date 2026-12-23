@@ -1,0 +1,26 @@
+# Magical Christmas 2026
+
+> An interactive, standalone parallax Christmas 2026 greeting website and personalized greeting card creator. Created by found.bin.
+
+## Public Pages
+
+- `/` — Main interactive parallax Christmas experience:
+  - Snowy Christmas forest opening scene
+  - Santa Claus and four flying reindeer crossing the starry sky
+  - Unified Star of Bethlehem & Three Wise Men journey on three camels (bearing Gold, Frankincense, and Myrrh)
+  - Traditional Nativity / Crib scene in Bethlehem
+  - Main Merry Christmas 2026 greeting
+  - Interactive 3D Christmas gift box surprise
+  - Warmest Christmas wishes alongside an illuminated tree
+  - Floating Christmas instrumental music player (`Silent Night · Nocturne`, user-initiated only)
+  - Minimal final wishes footer with Share button and credit (`Created by found.bin`)
+- `/card-studio` — Customizable Christmas Greeting Card Creator:
+  - 10 distinct illustrated templates (Golden Elegance, Winter Wonderland, Traditional Christmas, Minimal Christmas, Santa's Christmas, Bethlehem Star, Christmas Crib, Magical Forest, Christmas Lights, Midnight Christmas)
+  - Editable recipient name, sender name (`With warm wishes, [Your Name]`), message, background, font style, and text colour
+  - High-resolution client-side PNG export (Portrait `1080 × 1350 px` and Square `1080 × 1080 px`)
+  - Native Web Share API & WhatsApp sharing fallbacks
+
+## Privacy & Architecture
+
+- 100% frontend static application hosted on Vercel.
+- No login, no backend, no database, no server-side card storage, no tracking scripts, and no payments.

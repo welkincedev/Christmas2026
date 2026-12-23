@@ -1,0 +1,281 @@
+.santa-section {
+  position: relative;
+  min-height: 94svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(4.25rem, 8vh, 5.75rem) 1.5rem 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #061412 0%,
+    #071728 32%,
+    #061224 72%,
+    #040d1f 100%
+  );
+  text-align: center;
+}
+
+.santa-stars {
+  opacity: 0.9;
+}
+
+/* Soft Moon Accent in Upper Left */
+.santa-sky-moon {
+  position: absolute;
+  top: 14%;
+  left: clamp(6%, 12vw, 18%);
+  width: clamp(68px, 9vw, 112px);
+  height: clamp(68px, 9vw, 112px);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * 42px), 0);
+}
+
+.santa-sky-moon__halo {
+  position: absolute;
+  inset: -75%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 206, 0.24) 0%,
+    rgba(190, 214, 255, 0.08) 46%,
+    transparent 74%
+  );
+  filter: blur(10px);
+}
+
+.santa-sky-moon__disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fffdf4, #f7e4b2 65%, #d6b672);
+  box-shadow: 0 0 36px rgba(255, 240, 194, 0.42);
+}
+
+/* Copy */
+.santa-header {
+  position: relative;
+  z-index: 10;
+  max-width: 740px;
+  margin-top: 1rem;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * -18px), 0);
+}
+
+.santa-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  opacity: 0.88;
+  margin-bottom: 1rem;
+}
+
+.santa-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4.8vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.16;
+  margin-bottom: 1rem;
+}
+
+.santa-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.8vw, 1.15rem);
+  font-weight: 300;
+  color: var(--text-secondary);
+}
+
+/* Flight Track: moves right → left smoothly with scroll progress */
+.santa-flight-stage {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: clamp(180px, 28vh, 270px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: clamp(1.25rem, 3vh, 2rem) 0 clamp(2rem, 5vh, 3.5rem);
+  pointer-events: none;
+}
+
+.santa-flight-carrier {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: clamp(310px, 66vw, 760px);
+  /* --sec-progress goes 0 → 1 as user scrolls past: sleigh glides right → left */
+  transform: translate3d(
+    calc((0.5 - var(--sec-progress, 0.5)) * 78vw),
+    calc(var(--sec-offset, 0) * 26px),
+    0
+  );
+  will-change: transform;
+}
+
+.santa-team-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.5));
+  animation: sleighGlide 4.2s ease-in-out infinite;
+}
+
+@keyframes sleighGlide {
+  0%, 100% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.9deg);
+  }
+}
+
+.reindeer-unit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: reindeerLeap 1.9s ease-in-out infinite;
+}
+
+@keyframes reindeerLeap {
+  0%, 100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+.leader-nose-glow {
+  animation: nosePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes nosePulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.bell-shimmer,
+.sleigh-lantern-glow {
+  animation: lanternPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes lanternPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.santa-scarf {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: scarfFlutter 2.2s ease-in-out infinite;
+}
+
+@keyframes scarfFlutter {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.santa-wave {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: santaWave 2.8s ease-in-out infinite;
+}
+
+@keyframes santaWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+}
+
+/* Golden Magic Trail behind Sleigh */
+.sleigh-trail {
+  position: absolute;
+  left: 90%;
+  top: 40%;
+  width: clamp(140px, 26vw, 320px);
+  height: 90px;
+  pointer-events: none;
+}
+
+.sleigh-trail__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.trail-sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8dc 0%, #f4cd72 60%, transparent 100%);
+  box-shadow: 0 0 10px rgba(244, 205, 114, 0.85);
+  animation: sparkleFade 2.1s ease-in-out infinite;
+}
+
+@keyframes sparkleFade {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* Layered Horizon */
+.santa-horizon {
+  position: relative;
+  width: 106%;
+  margin-left: -3%;
+  height: clamp(150px, 26vh, 240px);
+  margin-top: auto;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.santa-hills-far,
+.santa-trees-near {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.santa-hills-far {
+  height: 100%;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * 24px), 0);
+}
+
+.santa-trees-near {
+  height: 82%;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * -10px), 0);
+}
+
+@media (max-width: 640px) {
+  .santa-flight-carrier {
+    width: 320px;
+    transform: translate3d(
+      calc((0.5 - var(--sec-progress, 0.5)) * 54vw),
+      calc(var(--sec-offset, 0) * 16px),
+      0
+    );
+  }
+}

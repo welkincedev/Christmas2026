@@ -1,0 +1,36 @@
+:root {
+  /* Core Night & Evergreen Palette */
+  --bg-midnight-deep: #040914;
+  --bg-midnight: #071224;
+  --bg-twilight-blue: #0b1c36;
+  --bg-evergreen-deep: #071915;
+  --bg-evergreen: #0d2821;
+  --bg-evergreen-soft: #13382d;
+
+  /* Warm Golden & Festive Accents */
+  --gold-bright: #fff2c6;
+  --gold-primary: #f4cd72;
+  --gold-warm: #d9a441;
+  --gold-deep: #9c6f21;
+  --crimson-velvet: #8e1f2d;
+  --crimson-glow: #c43648;
+
+  /* Text Hierarchy */
+  --text-primary: #f8f5ec;
+  --text-secondary: rgba(244, 239, 226, 0.82);
+  --text-muted: rgba(226, 220, 206, 0.62);
+
+  /* Surfaces & Glows */
+  --glass-bg: rgba(8, 19, 32, 0.56);
+  --glass-border: rgba(244, 205, 114, 0.22);
+  --gold-glow: rgba(244, 205, 114, 0.35);
+
+  /* Typography */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+}

@@ -1,0 +1,48 @@
+.effects-dock {
+  position: fixed;
+  left: clamp(0.85rem, 3vw, 2rem);
+  bottom: clamp(0.85rem, 3vw, 2rem);
+  z-index: 40;
+}
+
+.effects-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(7, 17, 30, 0.72);
+  border: 1px solid rgba(244, 205, 114, 0.24);
+  backdrop-filter: blur(12px);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.effects-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 205, 114, 0.52);
+  color: var(--gold-bright);
+}
+
+.effects-pill--calm {
+  color: var(--gold-primary);
+  border-color: rgba(244, 205, 114, 0.42);
+}
+
+@media (max-width: 480px) {
+  .effects-pill__label {
+    display: none;
+  }
+
+  .effects-pill {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+}

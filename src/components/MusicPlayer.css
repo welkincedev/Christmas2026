@@ -1,0 +1,118 @@
+.music-dock {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 40;
+}
+
+.music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1.05rem 0.6rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(7, 17, 30, 0.74);
+  border: 1px solid rgba(244, 205, 114, 0.28);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color: var(--text-primary);
+  transition:
+    transform 0.3s var(--ease-cinematic),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.music-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 205, 114, 0.56);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+}
+
+.music-pill__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #161005;
+  background: linear-gradient(135deg, #fff1c4, #f4cd72);
+  box-shadow: 0 0 16px rgba(244, 205, 114, 0.35);
+  flex-shrink: 0;
+}
+
+.music-pill__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.music-pill__title {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.music-pill__track {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.music-pill__bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+  margin-left: 0.25rem;
+}
+
+.music-pill__bars span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gold-primary);
+  opacity: 0.45;
+  transition: height 0.25s ease;
+}
+
+.music-pill--playing .music-pill__bars span {
+  opacity: 1;
+  animation: eqPulse 1.1s ease-in-out infinite;
+}
+
+.music-pill--playing .music-pill__bars span:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.music-pill--playing .music-pill__bars span:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .music-dock {
+    right: 0.85rem;
+    bottom: 0.85rem;
+  }
+
+  .music-pill {
+    padding: 0.48rem 0.85rem 0.48rem 0.52rem;
+    min-height: 44px;
+  }
+
+  .music-pill__track {
+    display: none;
+  }
+}

@@ -1,0 +1,216 @@
+.finale-section {
+  position: relative;
+  min-height: 92svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4.5rem, 8vh, 6rem) 1.5rem clamp(10.5rem, 18vh, 13.5rem);
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #06141a 0%,
+    #091b2b 38%,
+    #061120 74%,
+    #040a14 100%
+  );
+  text-align: center;
+}
+
+.finale-glow {
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  width: min(680px, 95vw);
+  height: min(460px, 60vh);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 205, 114, 0.16) 0%,
+    rgba(28, 72, 62, 0.14) 48%,
+    transparent 74%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+.finale-inner {
+  position: relative;
+  z-index: 10;
+  max-width: 740px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * -14px), 0);
+  will-change: transform;
+}
+
+.finale-tree-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.finale-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5.6vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.14;
+  margin-bottom: 1.1rem;
+}
+
+.finale-message {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.22rem, 2.3vw, 1.56rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text-primary);
+  max-width: 560px;
+  margin-bottom: 2.25rem;
+}
+
+/* Signature */
+.finale-signature {
+  margin-bottom: 2.4rem;
+}
+
+.finale-signature__preface {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.finale-signature__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  filter: drop-shadow(0 0 22px rgba(244, 205, 114, 0.3));
+}
+
+.finale-heart {
+  font-size: 0.85em;
+  filter: drop-shadow(0 0 12px rgba(220, 68, 86, 0.45));
+}
+
+/* Finale Actions */
+.finale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.finale-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.74rem 1.45rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  background: rgba(244, 205, 114, 0.1);
+  border: 1px solid rgba(244, 205, 114, 0.42);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.3s var(--ease-cinematic),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.finale-share-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(244, 205, 114, 0.2);
+  border-color: rgba(244, 205, 114, 0.72);
+}
+
+.finale-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.6rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #161005;
+  background: linear-gradient(135deg, #fff1c4 0%, #f4cd72 52%, #d8a23e 100%);
+  box-shadow: 0 10px 28px rgba(244, 205, 114, 0.24);
+  transition: transform 0.3s var(--ease-cinematic), box-shadow 0.3s ease;
+}
+
+.finale-card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(244, 205, 114, 0.38);
+}
+
+/* Subtle Back to the Beginning button */
+.back-to-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.74rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: rgba(8, 19, 32, 0.48);
+  border: 1px solid rgba(244, 205, 114, 0.24);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.3s var(--ease-cinematic),
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.back-to-top-btn:hover {
+  transform: translateY(-2px);
+  color: var(--gold-bright);
+  border-color: rgba(244, 205, 114, 0.55);
+}
+
+.finale-share-feedback {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: var(--gold-bright);
+  opacity: 0.9;
+}
+
+/* Subtle Creator Credit Bar */
+.finale-credit-bar {
+  position: relative;
+  z-index: 12;
+  margin-top: 3.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(244, 205, 114, 0.12);
+  width: min(320px, 78vw);
+}
+
+.finale-credit {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: rgba(244, 239, 226, 0.58);
+}
+
+.finale-year {
+  margin-top: 0.28rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: rgba(244, 239, 226, 0.4);
+}

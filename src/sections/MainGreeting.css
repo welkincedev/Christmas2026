@@ -1,0 +1,88 @@
+.greeting-section {
+  position: relative;
+  min-height: 88svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4.5rem, 9vh, 6rem) 1.5rem clamp(9rem, 16vh, 11.5rem);
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #061412 0%,
+    #081d1a 38%,
+    #0b2220 72%,
+    #071716 100%
+  );
+  text-align: center;
+}
+
+.greeting-ambient-glow {
+  position: absolute;
+  width: min(760px, 90vw);
+  height: min(460px, 60vh);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 205, 114, 0.14) 0%,
+    rgba(217, 164, 65, 0.05) 45%,
+    transparent 74%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * 35px), 0);
+}
+
+.greeting-inner {
+  position: relative;
+  z-index: 10;
+  max-width: 860px;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * -20px), 0);
+  will-change: transform;
+}
+
+.greeting-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  color: var(--gold-primary);
+}
+
+.greeting-ornament__line {
+  width: clamp(36px, 8vw, 76px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(244, 205, 114, 0.7),
+    transparent
+  );
+}
+
+.greeting-ornament__star {
+  font-size: 1rem;
+  text-shadow: 0 0 14px rgba(244, 205, 114, 0.8);
+}
+
+.greeting-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 6.2vw, 4.75rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  margin-bottom: 1.75rem;
+  filter: drop-shadow(0 6px 28px rgba(244, 205, 114, 0.2));
+}
+
+.greeting-message {
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 2.7vw, 1.9rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text-primary);
+  max-width: 680px;
+  margin: 0 auto;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}

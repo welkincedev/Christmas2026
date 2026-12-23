@@ -1,0 +1,330 @@
+.journey-section {
+  position: relative;
+  min-height: 102svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(4.25rem, 8vh, 6rem) 0 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #040d1f 0%,
+    #091933 36%,
+    #121d31 70%,
+    #161622 100%
+  );
+}
+
+.journey-stars {
+  opacity: 0.9;
+}
+
+/* Golden rays fanning diagonally from Star of Bethlehem across desert dunes */
+.journey-star-beams {
+  position: absolute;
+  top: 6%;
+  left: 6%;
+  width: min(1020px, 115vw);
+  height: 94%;
+  background: linear-gradient(
+    154deg,
+    rgba(255, 243, 198, 0.28) 0%,
+    rgba(244, 205, 114, 0.14) 36%,
+    rgba(244, 205, 114, 0.04) 72%,
+    transparent 100%
+  );
+  clip-path: polygon(14% 0%, 24% 0%, 100% 100%, 0% 100%);
+  filter: blur(22px);
+  opacity: calc(0.45 + var(--sec-progress, 0.5) * 0.55);
+  pointer-events: none;
+  z-index: 2;
+  will-change: opacity;
+}
+
+.journey-star-wash {
+  position: absolute;
+  inset: auto 0 18% 0;
+  height: 36%;
+  background: radial-gradient(
+    ellipse 62% 70% at 32% 65%,
+    rgba(244, 205, 114, 0.15) 0%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Top Sky Composition: Star + Storytelling Text */
+.journey-sky-row {
+  position: relative;
+  z-index: 8;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(180px, 310px) minmax(260px, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.journey-star-stage {
+  position: relative;
+  width: clamp(180px, 24vw, 290px);
+  height: clamp(180px, 24vw, 290px);
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(calc(0.84 + var(--sec-progress, 0.5) * 0.24))
+    translate3d(0, calc(var(--sec-offset, 0) * 20px), 0);
+  opacity: calc(0.7 + var(--sec-progress, 0.5) * 0.3);
+  will-change: transform, opacity;
+}
+
+.journey-star-corona {
+  position: absolute;
+  inset: -24%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 204, 0.48) 0%,
+    rgba(244, 205, 114, 0.18) 38%,
+    transparent 70%
+  );
+  filter: blur(22px);
+  animation: journeyCoronaBreathe 4s ease-in-out infinite;
+}
+
+@keyframes journeyCoronaBreathe {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.journey-star-rays {
+  width: 100%;
+  height: 100%;
+  animation: journeyStarPulse 5s ease-in-out infinite;
+}
+
+.journey-star-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 28px rgba(255, 236, 168, 0.65));
+}
+
+.star-diagonal-rays {
+  transform-origin: 180px 180px;
+  animation: journeyRayRotate 30s linear infinite;
+}
+
+@keyframes journeyRayRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes journeyStarPulse {
+  0%, 100% {
+    opacity: 0.92;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.journey-copy {
+  text-align: left;
+  max-width: 640px;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * -14px), 0);
+  will-change: transform;
+}
+
+.journey-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 0.85rem;
+}
+
+.journey-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 3.45rem);
+  font-weight: 600;
+  line-height: 1.16;
+  margin-bottom: 1rem;
+}
+
+.journey-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.96rem, 1.75vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* Unified Parallax Desert Stage */
+.journey-desert-stage {
+  position: relative;
+  width: 106%;
+  margin-left: -3%;
+  height: clamp(260px, 42vh, 390px);
+  margin-top: clamp(1rem, 3vh, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.journey-layer {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.journey-mountains {
+  height: 92%;
+  z-index: 1;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * 28px), 0);
+}
+
+.journey-bethlehem {
+  height: 82%;
+  z-index: 2;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * 15px), 0);
+}
+
+.bethlehem-window {
+  animation: journeyWindowGlow 3.2s ease-in-out infinite;
+}
+
+@keyframes journeyWindowGlow {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Three Wise Men Caravan gliding toward Bethlehem & Star with scroll */
+.journey-caravan-track {
+  position: relative;
+  z-index: 4;
+  width: clamp(320px, 76vw, 820px);
+  margin-bottom: clamp(54px, 10vh, 94px);
+  transform: translate3d(
+    calc((0.5 - var(--sec-progress, 0.5)) * 18vw + 2vw),
+    0,
+    0
+  );
+  will-change: transform;
+}
+
+.journey-caravan-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
+}
+
+.camel-rider-unit {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: journeyCamelSway 3.5s ease-in-out infinite;
+}
+
+@keyframes journeyCamelSway {
+  0%, 100% {
+    transform: translateY(0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0.7deg);
+  }
+}
+
+.incense-wisp {
+  animation: journeyWispRise 2.8s ease-in-out infinite;
+}
+
+@keyframes journeyWispRise {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-4px);
+  }
+}
+
+.journey-gifts-legend {
+  position: relative;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  opacity: 0.9;
+}
+
+.journey-gifts-legend__dot {
+  color: var(--gold-primary);
+  font-size: 0.72rem;
+}
+
+.journey-dunes-front {
+  height: 36%;
+  z-index: 5;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * -8px), 0);
+}
+
+@media (max-width: 780px) {
+  .journey-sky-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .journey-star-stage {
+    width: 170px;
+    height: 170px;
+  }
+
+  .journey-copy {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .journey-caravan-track {
+    width: 94vw;
+    margin-bottom: 58px;
+    transform: translate3d(
+      calc((0.5 - var(--sec-progress, 0.5)) * 10vw),
+      0,
+      0
+    );
+  }
+}

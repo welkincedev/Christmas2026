@@ -1,0 +1,152 @@
+.nativity-section {
+  position: relative;
+  min-height: 94svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4.25rem, 8vh, 5.75rem) 1.5rem clamp(4.25rem, 8vh, 5.5rem);
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #161622 0%,
+    #101520 42%,
+    #0a151c 78%,
+    #061412 100%
+  );
+  text-align: center;
+}
+
+.nativity-stars {
+  opacity: 0.78;
+}
+
+.nativity-header {
+  position: relative;
+  z-index: 10;
+  max-width: 720px;
+  margin-bottom: 1.5rem;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * -18px), 0);
+}
+
+.nativity-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 0.9rem;
+}
+
+.nativity-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.9vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.16;
+  margin-bottom: 1rem;
+}
+
+.nativity-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* Nativity Stage */
+.nativity-stage {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  transform: translate3d(0, calc(var(--sec-offset, 0) * 16px), 0);
+  will-change: transform;
+}
+
+.nativity-ambient-halo {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 68%;
+  height: 60%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 205, 114, 0.22) 0%,
+    rgba(217, 148, 56, 0.08) 46%,
+    transparent 74%
+  );
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+.nativity-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.55));
+}
+
+/* Warm peaceful animations */
+.manger-radiance {
+  transform-origin: center;
+  animation: mangerBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes mangerBreathe {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.lantern-flicker {
+  animation: lanternFlicker 2.6s ease-in-out infinite;
+}
+
+@keyframes lanternFlicker {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  35% {
+    opacity: 0.96;
+  }
+  65% {
+    opacity: 0.62;
+  }
+  85% {
+    opacity: 0.9;
+  }
+}
+
+.nativity-beam {
+  animation: beamPulse 4.6s ease-in-out infinite;
+}
+
+@keyframes beamPulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.nativity-verse {
+  position: relative;
+  z-index: 8;
+  margin-top: 2rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.12rem, 2vw, 1.38rem);
+  color: var(--gold-bright);
+  opacity: 0.88;
+  letter-spacing: 0.02em;
+}

@@ -51,6 +51,7 @@ export default function CardStudio({ onBackToExperience }) {
   const [card, setCard] = useState(DEFAULT_CARD_STATE);
   const [statusMessage, setStatusMessage] = useState('');
   const [isExporting, setIsExporting] = useState(false);
+  const [confirmingReset, setConfirmingReset] = useState(false);
   const canNativeShare =
     typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const previewCanvasRef = useRef(null);
@@ -203,7 +204,7 @@ export default function CardStudio({ onBackToExperience }) {
           onClick={onBackToExperience}
         >
           <span aria-hidden="true">&larr;</span>
-          <span>Back</span>
+          <span>Back to Christmas Experience</span>
         </button>
 
         <div className="studio-title-group">
@@ -217,16 +218,55 @@ export default function CardStudio({ onBackToExperience }) {
           <h1 className="studio-title">Create Your Christmas Card</h1>
         </div>
 
-        <button
-          type="button"
-          className="studio-reset-btn"
-          onClick={() => {
-            setCard(DEFAULT_CARD_STATE);
-            setStatusMessage('Reset to default card.');
-          }}
-        >
-          Reset
-        </button>
+        <div className="studio-reset-wrap">
+          {confirmingReset ? (
+            <div className="studio-reset-confirm" role="alertdialog" aria-label="Confirm reset card">
+              <span className="studio-reset-confirm__text">Reset card?</span>
+              <button
+                type="button"
+                className="studio-reset-confirm__yes"
+                onClick={() => {
+                  setCard(DEFAULT_CARD_STATE);
+                  setConfirmingReset(false);
+                  setStatusMessage('Card restored to default settings.');
+                }}
+              >
+                Confirm
+              </button>
+              <button
+                type="button"
+                className="studio-reset-confirm__no"
+                onClick={() => setConfirmingReset(false)}
+              >
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="studio-reset-btn"
+              onClick={() => setConfirmingReset(true)}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 1 0 3-6.7L3 8"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Reset Card</span>
+            </button>
+          )}
+        </div>
       </header>
 
       <div className="studio-layout">
@@ -424,7 +464,7 @@ export default function CardStudio({ onBackToExperience }) {
               onClick={handleDownloadPng}
               disabled={isExporting}
             >
-              {isExporting ? 'Rendering PNG...' : 'Download PNG'}
+              {isExporting ? 'Preparing Card...' : 'Download Card'}
             </button>
 
             {canNativeShare && (
@@ -434,7 +474,7 @@ export default function CardStudio({ onBackToExperience }) {
                 onClick={handleNativeShare}
                 disabled={isExporting}
               >
-                Share Image
+                Share Card
               </button>
             )}
 

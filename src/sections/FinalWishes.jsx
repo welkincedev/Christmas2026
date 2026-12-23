@@ -150,7 +150,14 @@ export default function FinalWishes({ onBackToTop, onOpenCardStudio }) {
       </div>
 
       <div className="finale-credit-bar">
-        <p className="finale-credit">Created by found.bin</p>
+        <a
+          href="https://www.instagram.com/found.dev?fqnt=MW9tcWxjaTU2OTBxcQ=="
+          target="_blank"
+          rel="noopener noreferrer"
+          className="finale-credit-link"
+        >
+          Created by found.bin
+        </a>
         <p className="finale-year">&copy; {CURRENT_YEAR} Magical Christmas</p>
       </div>
 
